@@ -15,7 +15,7 @@ const faqSchema = {
     tab.faqs.map(faq => ({
       '@type': 'Question',
       name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer.replaceAll('{{instagram}}', `@${site.instagram.handle}`) },
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer.replaceAll('{{instagram}}', site.instagram ? `@${site.instagram.handle}` : '') },
     }))
   ),
 }

@@ -39,20 +39,24 @@ export default function ContactContent() {
         </a>
       ),
     },
-    {
-      icon: InstagramIcon,
-      label: t.contact.labels.instagram,
-      content: (
-        <a
-          href={site.instagram.url}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='text-primary hover:underline'
-        >
-          @{site.instagram.handle}
-        </a>
-      ),
-    },
+    ...(site.instagram
+      ? [
+          {
+            icon: InstagramIcon,
+            label: t.contact.labels.instagram,
+            content: (
+              <a
+                href={site.instagram.url}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='text-primary hover:underline'
+              >
+                @{site.instagram.handle}
+              </a>
+            ),
+          },
+        ]
+      : []),
   ]
 
   return (
@@ -61,24 +65,26 @@ export default function ContactContent() {
       <main className='mx-auto max-w-2xl bg-background px-4 py-16 sm:px-6'>
         <h1 className='mb-10 text-3xl font-semibold'>{t.contact.heading}</h1>
 
-        <div className='mb-8 rounded-xl border bg-card p-6 flex items-start gap-4'>
-          <div className='flex size-10 shrink-0 items-center justify-center rounded-full bg-brand/10'>
-            <StarIcon className='size-5 text-brand' />
+        {site.reviews && (
+          <div className='mb-8 rounded-xl border bg-card p-6 flex items-start gap-4'>
+            <div className='flex size-10 shrink-0 items-center justify-center rounded-full bg-brand/10'>
+              <StarIcon className='size-5 text-brand' />
+            </div>
+            <div className='flex flex-col gap-1'>
+              <span className='text-xs font-medium uppercase tracking-wide text-slate-400'>{t.contact.reviewBadge}</span>
+              <p className='text-base font-medium'>{t.contact.reviewTitle}</p>
+              <p className='text-sm text-muted-foreground'>{t.contact.reviewSubtitle}</p>
+              <a
+                href={site.reviews.reviewUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline'
+              >
+                {t.contact.reviewLink}
+              </a>
+            </div>
           </div>
-          <div className='flex flex-col gap-1'>
-            <span className='text-xs font-medium uppercase tracking-wide text-slate-400'>{t.contact.reviewBadge}</span>
-            <p className='text-base font-medium'>{t.contact.reviewTitle}</p>
-            <p className='text-sm text-muted-foreground'>{t.contact.reviewSubtitle}</p>
-            <a
-              href={site.reviews.reviewUrl}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline'
-            >
-              {t.contact.reviewLink}
-            </a>
-          </div>
-        </div>
+        )}
 
         <div className='divide-y divide-border rounded-xl border bg-card'>
           {contactItems.map(({ icon: Icon, label, content }) => (

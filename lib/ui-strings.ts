@@ -5,6 +5,7 @@ export const uiStrings = {
   en: {
     languageToggle: 'Español',
     hoursLabel: 'Open Daily',
+    comingSoon: 'Sizes and prices coming soon.',
     nav: {
       '/hours-location': 'Hours & Location',
       '/photos': 'Photos',
@@ -76,6 +77,7 @@ export const uiStrings = {
     },
     footer: {
       rights: 'All rights reserved.',
+      sisterLocations: 'Also visit',
       links: {
         '/': 'Home',
         '/hours-location': 'Hours & Location',
@@ -87,6 +89,7 @@ export const uiStrings = {
   es: {
     languageToggle: 'English',
     hoursLabel: 'Abierto a Diario',
+    comingSoon: 'Tamaños y precios próximamente.',
     nav: {
       '/hours-location': 'Horario y Ubicación',
       '/photos': 'Fotos',
@@ -158,6 +161,7 @@ export const uiStrings = {
     },
     footer: {
       rights: 'Todos los derechos reservados.',
+      sisterLocations: 'Visite también',
       links: {
         '/': 'Inicio',
         '/hours-location': 'Horario y Ubicación',

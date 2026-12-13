@@ -6,6 +6,7 @@ export const config: SiteConfig = {
   id: 'manor',
   name: 'Manor Laundromat',
   url: 'https://www.manor-laundromat.com',
+  launched: true,
   phone: { display: '(717) 925-7480', tel: '7179257480', e164: '+17179257480' },
   address: {
     street: '876 Manor Street',
@@ -111,6 +112,7 @@ export const config: SiteConfig = {
     { src: `${assets}/gallery/IMG_2342.jpeg`, alt: 'Laundry card kiosk under a "Start Here" sign at Manor Laundromat, Lancaster PA, with English and Spanish instructions' },
     { src: `${assets}/gallery/IMG_1239.jpeg`, alt: 'Laundry soap vending machine stocked with Tide, Gain, and Downy next to Dexter stack dryers at Manor Laundromat, Lancaster PA' },
   ],
+  featureIcons: ['washer', 'sparkles', 'card', 'zap', 'wifi', 'pin'],
   dryerPricing: { startPrice: '$1.75', addTimePrice: '+$0.25' },
   reloadBonus: { pay: '$20', get: '$24' },
   theme: { '--brand': '#106090', '--brand-dark': '#0d3d5c' },

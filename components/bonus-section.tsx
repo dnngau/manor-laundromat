@@ -9,6 +9,9 @@ import { site } from '@/sites'
 const BonusSection = () => {
   const { language } = useLanguage()
   const t = translations[language].bonus
+  const bonus = site.reloadBonus
+
+  if (!bonus) return null
 
   return (
     <section aria-labelledby='reload-bonus-heading' className='container mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-24'>
@@ -28,12 +31,12 @@ const BonusSection = () => {
         <div className='flex items-center gap-4 sm:gap-8'>
           <div className='flex flex-col items-center gap-1'>
             <span className='text-primary-foreground/75 text-sm font-semibold uppercase tracking-widest'>{t.youPay}</span>
-            <span className='text-4xl font-bold sm:text-5xl'>{site.reloadBonus.pay}</span>
+            <span className='text-4xl font-bold sm:text-5xl'>{bonus.pay}</span>
           </div>
           <ArrowRightIcon className='size-8 shrink-0 sm:size-10' aria-hidden='true' />
           <div className='flex flex-col items-center gap-1'>
             <span className='text-primary-foreground/75 text-sm font-semibold uppercase tracking-widest'>{t.youGet}</span>
-            <span className='text-4xl font-bold sm:text-5xl'>{site.reloadBonus.get}</span>
+            <span className='text-4xl font-bold sm:text-5xl'>{bonus.get}</span>
           </div>
         </div>
 

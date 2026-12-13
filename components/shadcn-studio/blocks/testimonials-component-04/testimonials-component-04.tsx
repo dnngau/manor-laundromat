@@ -17,11 +17,12 @@ import { site } from '@/sites'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
 
-const reviewSummary = site.reviews
-
 const TestimonialsComponent = () => {
   const { language } = useLanguage()
   const t = translations[language].testimonials
+  const reviewSummary = site.reviews
+
+  if (!reviewSummary) return null
 
   return (
     <section aria-labelledby='reviews-heading' className='py-8 sm:py-16 lg:py-24'>

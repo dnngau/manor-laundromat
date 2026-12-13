@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
-import { site } from '@/sites'
+import { site, sisterSites } from '@/sites'
 
 const linkHrefs = ['/', '/hours-location', '/faq', '/contact']
 
@@ -50,6 +50,20 @@ export default function Footer() {
           </nav>
 
         </div>
+
+        {sisterSites.length > 0 && (
+          <p className='mt-8 text-sm text-white/60'>
+            {t.footer.sisterLocations}:{' '}
+            {sisterSites.map((sister, index) => (
+              <span key={sister.url}>
+                {index > 0 && ' · '}
+                <a href={sister.url} className='hover:text-white transition-colors underline underline-offset-2'>
+                  {sister.name}
+                </a>
+              </span>
+            ))}
+          </p>
+        )}
 
         <p className='mt-8 text-xs text-white/40'>
           &copy; {new Date().getFullYear()} {site.name}. {t.footer.rights}
