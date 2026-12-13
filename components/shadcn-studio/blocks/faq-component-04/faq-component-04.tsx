@@ -25,7 +25,7 @@ function renderAnswer(answer: string) {
   return (
     <>
       {parts.map((part, i) => {
-        if (part === '{{instagram}}') {
+        if (part === '{{instagram}}' && site.instagram) {
           return (
             <a
               key={i}

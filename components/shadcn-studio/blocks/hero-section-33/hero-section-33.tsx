@@ -12,14 +12,15 @@ const slides = site.heroSlides
 const businessHours = site.hours
 const reviewSummary = site.reviews
 
-const RatingBadge = ({ className, label }: { className: string; label: string }) => (
-  <a href='#reviews-heading' className={className}>
-    <StarIcon className='size-4 shrink-0 fill-current text-amber-500' aria-hidden='true' />
-    <span>
-      {reviewSummary.rating} {label} ({reviewSummary.count})
-    </span>
-  </a>
-)
+const RatingBadge = ({ className, label }: { className: string; label: string }) =>
+  reviewSummary && (
+    <a href='#reviews-heading' className={className}>
+      <StarIcon className='size-4 shrink-0 fill-current text-amber-500' aria-hidden='true' />
+      <span>
+        {reviewSummary.rating} {label} ({reviewSummary.count})
+      </span>
+    </a>
+  )
 
 const HeroSection = () => {
   const [activeSlide, setActiveSlide] = useState(0)

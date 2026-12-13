@@ -54,11 +54,11 @@ const Pricing = () => {
             {t.pricing.heading}
           </h2>
           <p className='text-muted-foreground text-center text-lg sm:text-xl'>
-            {t.pricing.subheading}
+            {plans.length > 0 ? t.pricing.subheading : t.comingSoon}
           </p>
         </div>
 
-        <div className='md:hidden'>
+        <div className={cn('md:hidden', { hidden: plans.length === 0 })}>
           <Tabs
             value={currentTabValue}
             onValueChange={val => {
@@ -124,7 +124,7 @@ const Pricing = () => {
           </Tabs>
         </div>
 
-        <div className='hidden md:block'>
+        <div className={plans.length > 0 ? 'hidden md:block' : 'hidden'}>
           <Table>
             <TableHeader>
               <TableRow>

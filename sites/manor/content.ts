@@ -1,7 +1,9 @@
 // Manor Laundromat's own copy, in English and Spanish: features, washer plans, FAQ answers.
 // Shared labels live in lib/ui-strings.ts; facts like phone and hours live in ./config.ts.
 
-export const content = {
+import type { SiteContent } from '../types'
+
+export const content: SiteContent = {
   en: {
     features: {
       badge: 'Why Manor Laundromat',
@@ -42,7 +44,7 @@ export const content = {
       ],
     },
     pricing: {
-      planSizeLabels: { '30': 'Small', '40': 'Medium', '60': 'Large', '80': 'Extra Large' } as Record<string, string>,
+      planSizeLabels: { '30': 'Small', '40': 'Medium', '60': 'Large', '80': 'Extra Large' },
       plans: [
         {
           name: '30 lb Washer',
@@ -100,8 +102,8 @@ export const content = {
     },
     dryers: {
       subheading: 'All dryers hold up to 50 lbs, enough room for a full load, comforters, and bulky items.',
-      minutes30: '30 minutes',
-      per6minutes: 'per 6 minutes',
+      startDuration: '30 minutes',
+      addTimeDuration: 'per 6 minutes',
     },
     bonus: {
       heading: 'Load $20, Get $24',
@@ -189,7 +191,7 @@ export const content = {
       ],
     },
     pricing: {
-      planSizeLabels: { '30': 'Pequeña', '40': 'Mediana', '60': 'Grande', '80': 'Extra Grande' } as Record<string, string>,
+      planSizeLabels: { '30': 'Pequeña', '40': 'Mediana', '60': 'Grande', '80': 'Extra Grande' },
       plans: [
         {
           name: 'Lavadora de 30 lb',
@@ -248,8 +250,8 @@ export const content = {
     dryers: {
       subheading:
         'Todas las secadoras tienen capacidad de hasta 50 lbs, espacio suficiente para una carga completa, edredones y artículos voluminosos.',
-      minutes30: '30 minutos',
-      per6minutes: 'por 6 minutos',
+      startDuration: '30 minutos',
+      addTimeDuration: 'por 6 minutos',
     },
     bonus: {
       heading: 'Cargue $20, Reciba $24',

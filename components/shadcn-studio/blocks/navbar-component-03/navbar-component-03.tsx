@@ -138,15 +138,17 @@ const Navbar = () => {
           <a href={`tel:${site.phone.tel}`} className='text-[#f5fbff] hover:text-white' aria-label={`Call ${site.name}`}>
             <PhoneIcon className='size-5' />
           </a>
-          <a
-            href={site.instagram.url}
-            className='text-[#f5fbff] hover:text-white'
-            aria-label={`${site.name} on Instagram`}
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            <InstagramIcon className='size-5' />
-          </a>
+          {site.instagram && (
+            <a
+              href={site.instagram.url}
+              className='text-[#f5fbff] hover:text-white'
+              aria-label={`${site.name} on Instagram`}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              <InstagramIcon className='size-5' />
+            </a>
+          )}
         </div>
       </div>
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -109 1605 272" role="img" aria-label="Clay St. Laundromat">
+  <title>Clay St. Laundromat</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#11305c" stroke-width="8.5">
+      <path d="M17,-36 H8 A4,4 0 0 0 4,-32 V131 A4,4 0 0 0 8,135 H159 A4,4 0 0 0 163,131 V-32 A4,4 0 0 0 159,-36 H88"/>
+      <path d="M19,136 V144 M148,136 V144"/>
+      <path d="M131,-18 H150" stroke-width="7"/>
+    </g>
+    <circle cx="106.5" cy="-18" r="3.8" fill="#11305c"/><circle cx="119.5" cy="-18" r="3.8" fill="#11305c"/>
+    <g stroke="#1b8fd3" stroke-width="8">
+      <circle cx="85" cy="64" r="57" fill="#fff"/>
+      <path d="M81.5,24.2 A40,40 0 0 1 114.7,37.2 M119.6,44 A40,40 0 0 1 125,65.4" stroke-width="7"/>
+      <circle cx="50" cy="-29" r="22" fill="#fff"/>
+      <path d="M46,-38 Q53,-37 56,-31" stroke-width="5.5"/>
+      <circle cx="81" cy="-75" r="13.5" fill="#fff"/>
+    </g>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#11305c" stroke-width="18.5" transform="translate(204,7) scale(0.93)">
+<path transform="translate(0.0,0)" d="M58,30 V28 A28,28 0 0 0 30,0 H28 A28,28 0 0 0 0,28 V72 A28,28 0 0 0 28,100 H30 A28,28 0 0 0 58,72 V70"/>
+<path transform="translate(89.0,0)" d="M0,0 V100 H40"/>
+<path transform="translate(156.0,0)" d="M0,100 L37.0,0 L74,100 M11.84,68 H62.16"/>
+<path transform="translate(239.0,0)" d="M0,0 L35.0,52 L70,0 M35.0,52 V100"/>
+<path transform="translate(374.1,0)" d="M56,23 A23,23 0 0 0 33,0 H23 A23,23 0 0 0 0,23 V27 A23,23 0 0 0 23,50 H33 A23,23 0 0 1 56,73 V77 A23,23 0 0 1 33,100 H23 A23,23 0 0 1 0,77"/>
+<path transform="translate(457.1,0)" d="M0,0 H60 M30.0,0 V100"/>
+<circle cx="537.2" cy="96" r="11" fill="#11305c" stroke="none"/>
+</g>
+<g stroke="#1b8fd3" stroke-width="14.5" transform="translate(766.7,11) scale(0.86)">
+<path transform="translate(0.0,0)" d="M0,0 V100 H36"/>
+<path transform="translate(86.0,0)" d="M0,100 L27.0,0 L54,100 M8.64,68 H45.36"/>
+<path transform="translate(190.0,0)" d="M0,0 V77 A23,23 0 0 0 23,100 H23 A23,23 0 0 0 46,77 V0"/>
+<path transform="translate(286.0,0)" d="M0,100 V0 L46,100 V0"/>
+<path transform="translate(382.0,0)" d="M0,0 V100 H23 A23,23 0 0 0 46,77 V23 A23,23 0 0 0 23,0 Z"/>
+<path transform="translate(478.0,0)" d="M0,100 V0 H22 A22,22 0 0 1 44,22 V32 A22,22 0 0 1 22,54 H0 M18,54 L44,100"/>
+<path transform="translate(572.0,0)" d="M23,0 H23 A23,23 0 0 1 46,23 V77 A23,23 0 0 1 23,100 H23 A23,23 0 0 1 0,77 V23 A23,23 0 0 1 23,0 Z"/>
+<path transform="translate(668.0,0)" d="M0,100 V0 L28.0,62 L56,0 V100"/>
+<path transform="translate(774.0,0)" d="M0,100 L27.0,0 L54,100 M8.64,68 H45.36"/>
+<path transform="translate(878.0,0)" d="M0,0 H50 M25.0,0 V100"/>
+</g></g>
+</svg>

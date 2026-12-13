@@ -6,8 +6,19 @@ import Footer from "@/components/ui/footer";
 import { LanguageProvider } from "@/lib/language-context";
 import { site } from "@/sites";
 
+const assets = `/sites/${site.id}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // Sites that have not launched stay out of search results.
+  robots: site.launched ? undefined : { index: false, follow: false },
+  icons: {
+    icon: [
+      { url: `${assets}/favicon.ico`, sizes: "any" },
+      { url: `${assets}/icon.png`, type: "image/png" },
+    ],
+    apple: `${assets}/apple-icon.png`,
+  },
   title: {
     default: site.seo.title,
     template: site.seo.titleTemplate,
@@ -44,7 +55,7 @@ const localBusinessSchema = {
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },
-  geo: {
+  geo: site.geo && {
     "@type": "GeoCoordinates",
     latitude: site.geo.latitude,
     longitude: site.geo.longitude,
@@ -71,7 +82,7 @@ const localBusinessSchema = {
     name,
     value: true,
   })),
-  sameAs: [site.instagram.url, site.maps.placeUrl],
+  sameAs: [site.instagram?.url, site.maps.placeUrl].filter(Boolean),
 };
 
 export default function RootLayout({
@@ -88,6 +99,11 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased flex flex-col min-h-screen">
+        {!site.launched && (
+          <p className="bg-amber-300 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+            Preview — this site is not live yet. Details marked TBD are placeholders.
+          </p>
+        )}
         <LanguageProvider>
           <ScrollRestoration />
           {children}

@@ -1,19 +1,40 @@
 'use client'
 
-import { WashingMachineIcon, SparklesIcon, CreditCardIcon, ZapIcon, WifiIcon, MapPinIcon } from 'lucide-react'
+import {
+  ClockIcon,
+  CoinsIcon,
+  CreditCardIcon,
+  MapPinIcon,
+  SparklesIcon,
+  WashingMachineIcon,
+  WifiIcon,
+  ZapIcon,
+  type LucideIcon,
+} from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Card, CardContent } from '@/components/ui/card'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
+import { site } from '@/sites'
+import type { FeatureIcon } from '@/sites/types'
 
-const featureIcons = [WashingMachineIcon, SparklesIcon, CreditCardIcon, ZapIcon, WifiIcon, MapPinIcon]
+const icons: Record<FeatureIcon, LucideIcon> = {
+  washer: WashingMachineIcon,
+  sparkles: SparklesIcon,
+  card: CreditCardIcon,
+  coins: CoinsIcon,
+  zap: ZapIcon,
+  wifi: WifiIcon,
+  pin: MapPinIcon,
+  clock: ClockIcon,
+}
 
 const Features = () => {
   const { language } = useLanguage()
   const t = translations[language]
 
   const featuresList = t.features.items.map((item, i) => ({
-    icon: featureIcons[i],
+    icon: icons[site.featureIcons[i] ?? 'sparkles'],
     title: item.title,
     description: item.description,
   }))
