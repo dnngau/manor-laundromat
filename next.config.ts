@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { site } from "./sites";
 
 // Baseline security headers applied to every route.
 // frame-ancestors 'none' (and the legacy X-Frame-Options) stop other sites
@@ -13,6 +14,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return site.legacyRedirects.map(redirect => ({ ...redirect, permanent: true }));
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

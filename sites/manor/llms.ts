@@ -1,4 +1,7 @@
-# Manor Laundromat
+// Served at /llms.txt: a plain-text summary of the business for AI assistants.
+// Keep it in step with ./config.ts and ./content.ts when prices or hours change.
+
+export const llmsTxt = `# Manor Laundromat
 
 Manor Laundromat is a self-service laundromat located at 876 Manor Street, Lancaster, PA 17603.
 Phone: (717) 925-7480
@@ -49,3 +52,4 @@ All dryers hold up to 50 lbs.
 - Photos: https://www.manor-laundromat.com/photos
 - Instagram: https://www.instagram.com/manor_laundromat/
 - Google Maps: https://www.google.com/maps?cid=16828901185061877771
+`

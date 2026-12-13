@@ -1,54 +1,53 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 import ScrollRestoration from "@/components/ui/scroll-restoration";
 import Footer from "@/components/ui/footer";
 import { LanguageProvider } from "@/lib/language-context";
+import { site } from "@/sites";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.manor-laundromat.com"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Manor Laundromat | Laundromat in Lancaster, PA",
-    template: "%s | Manor Laundromat Lancaster, PA",
+    default: site.seo.title,
+    template: site.seo.titleTemplate,
   },
-  description:
-    "Self-service laundromat in Lancaster, PA. Open daily 6AM–10PM. Large-capacity Dexter washers (30–80 lb), dryers, free Wi-Fi, card & cash payment. 876 Manor Street.",
-  alternates: { canonical: "https://www.manor-laundromat.com" },
+  description: site.seo.description,
+  alternates: { canonical: site.url },
   openGraph: {
-    siteName: "Manor Laundromat",
+    siteName: site.name,
     locale: "en_US",
     type: "website",
-    url: "https://www.manor-laundromat.com",
-    title: "Manor Laundromat | Laundromat in Lancaster, PA",
-    description:
-      "Self-service laundromat in Lancaster, PA. Open daily 6AM–10PM. Large-capacity Dexter washers (30–80 lb), dryers, free Wi-Fi, card & cash payment. 876 Manor Street.",
+    url: site.url,
+    title: site.seo.title,
+    description: site.seo.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manor Laundromat | Laundromat in Lancaster, PA",
-    description:
-      "Self-service laundromat in Lancaster, PA. Open daily 6AM–10PM. Large-capacity Dexter washers (30–80 lb), dryers, free Wi-Fi, card & cash payment.",
+    title: site.seo.title,
+    description: site.seo.twitterDescription,
   },
 };
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "Laundry",
-  name: "Manor Laundromat",
-  image: "https://www.manor-laundromat.com/ManorLaundromat_Logo.png",
-  url: "https://www.manor-laundromat.com",
-  telephone: "+17179257480",
+  name: site.name,
+  image: `${site.url}${site.logo.src}`,
+  url: site.url,
+  telephone: site.phone.e164,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "876 Manor Street",
-    addressLocality: "Lancaster",
-    addressRegion: "PA",
-    postalCode: "17603",
-    addressCountry: "US",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 40.0301253,
-    longitude: -76.3215306,
+    latitude: site.geo.latitude,
+    longitude: site.geo.longitude,
   },
   openingHoursSpecification: [
     {
@@ -62,21 +61,17 @@ const localBusinessSchema = {
         "Saturday",
         "Sunday",
       ],
-      opens: "06:00",
-      closes: "22:00",
+      opens: site.hours.startTime,
+      closes: site.hours.endTime,
     },
   ],
-  priceRange: "$$",
-  amenityFeature: [
-    { "@type": "LocationFeatureSpecification", name: "Free Wi-Fi", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Parking", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Card Payment", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Climate Control", value: true },
-  ],
-  sameAs: [
-    "https://www.instagram.com/manor_laundromat/",
-    "https://www.google.com/maps?cid=16828901185061877771",
-  ],
+  priceRange: site.seo.priceRange,
+  amenityFeature: site.seo.amenities.map((name) => ({
+    "@type": "LocationFeatureSpecification",
+    name,
+    value: true,
+  })),
+  sameAs: [site.instagram.url, site.maps.placeUrl],
 };
 
 export default function RootLayout({
@@ -85,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" style={site.theme as CSSProperties}>
       <head>
         <script
           type="application/ld+json"

@@ -16,30 +16,13 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/language-context'
+import { navigationData } from '@/lib/navigation'
 import { translations } from '@/lib/translations'
+import { site } from '@/sites'
 
-type HoursItem = {
-  label: string
-  startTime: string
-  endTime: string
-  startLabel: string
-  endLabel: string
-  startLabelShort?: string
-  endLabelShort?: string
-}
+const hours = site.hours
 
-type NavigationItem = {
-  title: string
-  href: string
-}[]
-
-const Navbar = ({
-  navigationData,
-  hours
-}: {
-  navigationData: NavigationItem
-  hours: HoursItem
-}) => {
+const Navbar = () => {
   const pathname = usePathname()
   const [currentHash, setCurrentHash] = useState('')
   const isMounted = useSyncExternalStore(
@@ -114,7 +97,7 @@ const Navbar = ({
 
   return (
     <header className='bg-background sticky top-0 z-50'>
-      <div className='relative flex w-full items-center gap-4 bg-[#106090] px-4 py-3 text-[#f5fbff] sm:gap-8 sm:px-6'>
+      <div className='relative flex w-full items-center gap-4 bg-brand px-4 py-3 text-[#f5fbff] sm:gap-8 sm:px-6'>
         <div className='flex items-center gap-2 text-sm font-bold sm:text-base md:absolute md:left-1/2 md:-translate-x-1/2'>
           <ClockIcon className='size-4 shrink-0' aria-hidden='true' />
           <span className='flex flex-col sm:flex-row sm:gap-1'>
@@ -144,7 +127,7 @@ const Navbar = ({
           </button>
           <Separator orientation='vertical' className='!h-4 bg-white/30' />
           <a
-            href='https://maps.app.goo.gl/y92K6Nwp8c91Cg1k8'
+            href={site.maps.directionsUrl}
             className='text-[#f5fbff] hover:text-white'
             aria-label='Open in Maps'
             target='_blank'
@@ -152,13 +135,13 @@ const Navbar = ({
           >
             <MapPinIcon className='size-5' />
           </a>
-          <a href='tel:7179257480' className='text-[#f5fbff] hover:text-white' aria-label='Call Manor Laundromat'>
+          <a href={`tel:${site.phone.tel}`} className='text-[#f5fbff] hover:text-white' aria-label={`Call ${site.name}`}>
             <PhoneIcon className='size-5' />
           </a>
           <a
-            href='https://www.instagram.com/manor_laundromat/'
+            href={site.instagram.url}
             className='text-[#f5fbff] hover:text-white'
-            aria-label='Manor Laundromat on Instagram'
+            aria-label={`${site.name} on Instagram`}
             target='_blank'
             rel='noopener noreferrer'
           >
@@ -173,18 +156,18 @@ const Navbar = ({
         <Link href='/' onClick={handleLogoClick}>
           <div className='flex items-center'>
             <Image
-              src='/ManorLaundromat_Logo.png'
-              alt='Manor Laundromat'
-              width={7500}
-              height={1348}
+              src={site.logo.src}
+              alt={site.name}
+              width={site.logo.width}
+              height={site.logo.height}
               className='hidden h-14 w-auto md:block'
               priority
             />
             <Image
-              src='/ManorLaundromat_Logo.png'
-              alt='Manor Laundromat'
-              width={7500}
-              height={1348}
+              src={site.logo.src}
+              alt={site.name}
+              width={site.logo.width}
+              height={site.logo.height}
               className='h-10 w-auto max-w-[220px] md:hidden'
               priority
             />

@@ -1,13 +1,14 @@
 import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { site } from '@/sites'
 
-export const alt = 'Manor Laundromat — Laundromat in Lancaster, PA'
+export const alt = site.seo.ogImageAlt
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 export default async function Image() {
-  const logoBuffer = await readFile(path.join(process.cwd(), 'public/ManorLaundromat_Logo.png'))
+  const logoBuffer = await readFile(path.join(process.cwd(), 'public', site.logo.src))
   const logoSrc = `data:image/png;base64,${logoBuffer.toString('base64')}`
 
   return new ImageResponse(

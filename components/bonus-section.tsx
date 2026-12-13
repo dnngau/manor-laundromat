@@ -4,6 +4,7 @@ import { ArrowRightIcon, GiftIcon } from 'lucide-react'
 
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
+import { site } from '@/sites'
 
 const BonusSection = () => {
   const { language } = useLanguage()
@@ -27,12 +28,12 @@ const BonusSection = () => {
         <div className='flex items-center gap-4 sm:gap-8'>
           <div className='flex flex-col items-center gap-1'>
             <span className='text-primary-foreground/75 text-sm font-semibold uppercase tracking-widest'>{t.youPay}</span>
-            <span className='text-4xl font-bold sm:text-5xl'>$20</span>
+            <span className='text-4xl font-bold sm:text-5xl'>{site.reloadBonus.pay}</span>
           </div>
           <ArrowRightIcon className='size-8 shrink-0 sm:size-10' aria-hidden='true' />
           <div className='flex flex-col items-center gap-1'>
             <span className='text-primary-foreground/75 text-sm font-semibold uppercase tracking-widest'>{t.youGet}</span>
-            <span className='text-4xl font-bold sm:text-5xl'>$24</span>
+            <span className='text-4xl font-bold sm:text-5xl'>{site.reloadBonus.get}</span>
           </div>
         </div>
 

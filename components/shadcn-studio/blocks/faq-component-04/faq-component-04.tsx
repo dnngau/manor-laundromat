@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
+import { site } from '@/sites'
 
 type FAQItem = {
   id: string
@@ -28,12 +29,12 @@ function renderAnswer(answer: string) {
           return (
             <a
               key={i}
-              href='https://www.instagram.com/manor_laundromat/'
+              href={site.instagram.url}
               target='_blank'
               rel='noopener noreferrer'
               className='text-foreground font-semibold hover:underline'
             >
-              @manor_laundromat
+              @{site.instagram.handle}
             </a>
           )
         }
