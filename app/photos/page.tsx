@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 import PhotosClient from './photos-client'
+import { site } from '@/sites'
 
 export const metadata: Metadata = {
-  title: 'Photos',
-  description:
-    'See inside Manor Laundromat in Lancaster, PA — our renovated space, Dexter washers, and clean facilities.',
-  alternates: { canonical: 'https://www.manor-laundromat.com/photos' },
+  ...site.seo.pages.photos,
+  alternates: { canonical: `${site.url}/photos` },
 }
 
 export default function PhotosPage() {

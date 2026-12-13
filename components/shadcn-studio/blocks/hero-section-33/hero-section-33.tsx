@@ -4,15 +4,13 @@ import { type TouchEvent, useCallback, useEffect, useRef, useState } from 'react
 import { ChevronLeftIcon, ChevronRightIcon, ClockIcon, StarIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import Image from 'next/image'
-import { businessHours, reviewSummary } from '@/lib/site-config'
+import { site } from '@/sites'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
 
-const slides = [
-  { src: '/hero-carousel-1.jpeg', alt: 'Exterior storefront of Manor Laundromat at 876 Manor Street, Lancaster PA, with open sign and parking' },
-  { src: '/hero-carousel-2.jpeg', alt: 'Row of 40 lb Dexter washers inside Manor Laundromat in Lancaster, PA with seating area' },
-  { src: '/hero-carousel-3.jpeg', alt: '60 lb and 80 lb large-capacity Dexter washers at Manor Laundromat, Lancaster PA' },
-]
+const slides = site.heroSlides
+const businessHours = site.hours
+const reviewSummary = site.reviews
 
 const RatingBadge = ({ className, label }: { className: string; label: string }) => (
   <a href='#reviews-heading' className={className}>
@@ -117,7 +115,7 @@ const HeroSection = () => {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      <h1 className='sr-only'>Manor Laundromat — Self-Service Laundry in Lancaster, PA</h1>
+      <h1 className='sr-only'>{site.seo.homeHeading}</h1>
       <div className='md:max-w-5xl md:mx-auto'>
         {/* Image container — full width on mobile, contained on desktop */}
         <div className='relative w-full h-[min(75vw,calc(100svh-220px))] overflow-hidden'>
@@ -141,7 +139,7 @@ const HeroSection = () => {
                 size='lg'
                 className='group relative min-w-[164px] overflow-hidden rounded-lg text-base before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.5)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:transition-[background-position_0s_ease] before:duration-1000 hover:before:bg-[position:-100%_0,0_0] has-[>svg]:px-6 dark:before:bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.2)_50%,transparent_75%,transparent_100%)]'
               >
-                <a href='https://maps.app.goo.gl/y92K6Nwp8c91Cg1k8'>{t.hero.getDirections}</a>
+                <a href={site.maps.directionsUrl}>{t.hero.getDirections}</a>
               </Button>
               <Button
                 className='min-w-[164px] rounded-lg bg-white/90 text-slate-900 hover:bg-white'
@@ -204,7 +202,7 @@ const HeroSection = () => {
               size='lg'
               className='group relative min-w-[164px] overflow-hidden rounded-lg text-base before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.5)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:transition-[background-position_0s_ease] before:duration-1000 hover:before:bg-[position:-100%_0,0_0] has-[>svg]:px-6 dark:before:bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.2)_50%,transparent_75%,transparent_100%)]'
             >
-              <a href='https://maps.app.goo.gl/y92K6Nwp8c91Cg1k8'>{t.hero.getDirections}</a>
+              <a href={site.maps.directionsUrl}>{t.hero.getDirections}</a>
             </Button>
             <Button
               className='min-w-[164px] rounded-lg border border-slate-200 bg-white text-slate-900 hover:bg-slate-50'

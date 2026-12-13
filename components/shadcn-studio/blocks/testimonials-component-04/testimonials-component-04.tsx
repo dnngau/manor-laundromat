@@ -13,9 +13,11 @@ import {
   CarouselPrevious
 } from '@/components/ui/carousel'
 import { Rating } from '@/components/ui/rating'
-import { reviewSummary } from '@/lib/site-config'
+import { site } from '@/sites'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
+
+const reviewSummary = site.reviews
 
 const TestimonialsComponent = () => {
   const { language } = useLanguage()

@@ -6,7 +6,7 @@ import Features from '@/components/shadcn-studio/blocks/features-section-13/feat
 import Pricing from '@/components/shadcn-studio/blocks/pricing-component-05/pricing-component-05'
 import BonusSection from '@/components/bonus-section'
 import Testimonials from '@/components/shadcn-studio/blocks/testimonials-component-04/testimonials-component-04'
-import { businessHours, navigationData } from '@/lib/site-config'
+import { site } from '@/sites'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
 
@@ -16,7 +16,7 @@ export default function Home() {
 
   return (
     <div className='min-h-screen bg-background'>
-      <Navbar navigationData={navigationData} hours={businessHours} />
+      <Navbar />
 
       <main className='flex flex-col'>
         <div className='bg-background bubble-bg'>
@@ -40,12 +40,12 @@ export default function Home() {
             <div className='mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6'>
               <div className='bg-background border-border flex w-full max-w-xs flex-col items-center gap-2 rounded-2xl border px-8 py-8 shadow-sm'>
                 <span className='text-muted-foreground text-sm font-semibold uppercase tracking-widest'>{t.dryers.startLabel}</span>
-                <span className='text-4xl font-bold'>$1.75</span>
+                <span className='text-4xl font-bold'>{site.dryerPricing.startPrice}</span>
                 <span className='text-muted-foreground font-medium'>{t.dryers.minutes30}</span>
               </div>
               <div className='bg-background border-border flex w-full max-w-xs flex-col items-center gap-2 rounded-2xl border px-8 py-8 shadow-sm'>
                 <span className='text-muted-foreground text-sm font-semibold uppercase tracking-widest'>{t.dryers.addTimeLabel}</span>
-                <span className='text-4xl font-bold'>+$0.25</span>
+                <span className='text-4xl font-bold'>{site.dryerPricing.addTimePrice}</span>
                 <span className='text-muted-foreground font-medium'>{t.dryers.per6minutes}</span>
               </div>
             </div>

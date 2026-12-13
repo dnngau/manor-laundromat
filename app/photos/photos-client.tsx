@@ -3,20 +3,12 @@
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import Navbar from '@/components/shadcn-studio/blocks/navbar-component-03/navbar-component-03'
-import { businessHours, navigationData } from '@/lib/site-config'
+import { site } from '@/sites'
 import { XIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
 
-const photos = [
-  { src: '/gallery/IMG_0889.jpeg', alt: 'Exterior storefront of Manor Laundromat at 876 Manor Street, Lancaster PA with open sign' },
-  { src: '/gallery/IMG_1050.jpeg', alt: 'Row of 40 lb Dexter washers inside Manor Laundromat in Lancaster, PA with seating area' },
-  { src: '/gallery/IMG_1051.jpeg', alt: '60 lb and 80 lb large-capacity Dexter washers at Manor Laundromat, Lancaster PA' },
-  { src: '/gallery/IMG_0871.jpeg', alt: 'Row of 50 lb dryers at Manor Laundromat, Lancaster PA' },
-  { src: '/gallery/IMG_0873.jpeg', alt: '30 lb front-load washers at Manor Laundromat in Lancaster, PA' },
-  { src: '/gallery/IMG_2342.jpeg', alt: 'Laundry card kiosk under a "Start Here" sign at Manor Laundromat, Lancaster PA, with English and Spanish instructions' },
-  { src: '/gallery/IMG_1239.jpeg', alt: 'Laundry soap vending machine stocked with Tide, Gain, and Downy next to Dexter stack dryers at Manor Laundromat, Lancaster PA' },
-]
+const photos = site.galleryPhotos
 
 export default function PhotosClient() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -46,7 +38,7 @@ export default function PhotosClient() {
 
   return (
     <div className='min-h-screen bg-background bubble-bg'>
-      <Navbar navigationData={navigationData} hours={businessHours} />
+      <Navbar />
 
       <main className='mx-auto max-w-5xl bg-background px-4 py-12 sm:px-6 lg:px-8'>
         <h1 className='mb-8 text-3xl font-semibold'>{t.photos.heading}</h1>

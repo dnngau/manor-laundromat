@@ -1,11 +1,10 @@
 import FAQContent from './faq-content'
 import { translations } from '@/lib/translations'
+import { site } from '@/sites'
 
 export const metadata = {
-  title: 'FAQ',
-  description:
-    'Frequently asked questions about Manor Laundromat in Lancaster, PA — machine sizes, pricing, payment, and hours.',
-  alternates: { canonical: 'https://www.manor-laundromat.com/faq' },
+  ...site.seo.pages.faq,
+  alternates: { canonical: `${site.url}/faq` },
 }
 
 // Built from the same English FAQ text the page renders, so the two can't drift apart.
@@ -16,7 +15,7 @@ const faqSchema = {
     tab.faqs.map(faq => ({
       '@type': 'Question',
       name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer.replaceAll('{{instagram}}', '@manor_laundromat') },
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer.replaceAll('{{instagram}}', `@${site.instagram.handle}`) },
     }))
   ),
 }

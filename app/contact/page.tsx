@@ -1,10 +1,9 @@
 import ContactContent from './contact-content'
+import { site } from '@/sites'
 
 export const metadata = {
-  title: 'Contact Us',
-  description:
-    'Contact Manor Laundromat in Lancaster, PA. Call (717) 925-7480 or find us at 876 Manor Street, Lancaster, PA 17603.',
-  alternates: { canonical: 'https://www.manor-laundromat.com/contact' },
+  ...site.seo.pages.contact,
+  alternates: { canonical: `${site.url}/contact` },
 }
 
 export default function ContactPage() {
