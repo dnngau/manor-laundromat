@@ -32,6 +32,7 @@ export const config: SiteConfig = {
     placeUrl: 'https://www.google.com/maps?cid=16828901185061877771',
   },
   instagram: { handle: 'manor_laundromat', url: 'https://www.instagram.com/manor_laundromat/' },
+  facebook: { url: 'https://www.facebook.com/profile.php?id=61566273212317' },
   // Quotes are excerpts copied verbatim from public Google reviews (all 5 stars, checked 2026-11-08).
   reviews: {
     rating: 4.9,

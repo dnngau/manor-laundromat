@@ -54,5 +54,6 @@ All dryers hold up to 50 lbs.
 - FAQ: https://www.manor-laundromat.com/faq
 - Photos: https://www.manor-laundromat.com/photos
 - Instagram: https://www.instagram.com/manor_laundromat/
+- Facebook: https://www.facebook.com/profile.php?id=61566273212317
 - Google Maps: https://www.google.com/maps?cid=16828901185061877771
 `
