@@ -2,7 +2,7 @@
 
 import Navbar from '@/components/shadcn-studio/blocks/navbar-component-03/navbar-component-03'
 import { site } from '@/sites'
-import { InstagramIcon, MapPinIcon, NavigationIcon, PhoneIcon, StarIcon } from 'lucide-react'
+import { FacebookIcon, InstagramIcon, MapPinIcon, NavigationIcon, PhoneIcon, StarIcon } from 'lucide-react'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
 
@@ -52,6 +52,24 @@ export default function ContactContent() {
                 className='text-primary hover:underline'
               >
                 @{site.instagram.handle}
+              </a>
+            ),
+          },
+        ]
+      : []),
+    ...(site.facebook
+      ? [
+          {
+            icon: FacebookIcon,
+            label: t.contact.labels.facebook,
+            content: (
+              <a
+                href={site.facebook.url}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='text-primary hover:underline'
+              >
+                {site.name}
               </a>
             ),
           },

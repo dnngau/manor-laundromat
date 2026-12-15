@@ -46,6 +46,8 @@ export type SiteConfig = {
   }
   // Leave out to hide every Instagram link.
   instagram?: { handle: string; url: string }
+  // Leave out to hide every Facebook link.
+  facebook?: { url: string }
   // Leave out to hide the reviews carousel, rating badge, and review links.
   // Update rating and count by hand as new reviews arrive.
   reviews?: { rating: number; count: number; reviewUrl: string; reviews: Review[] }

@@ -82,7 +82,7 @@ const localBusinessSchema = {
     name,
     value: true,
   })),
-  sameAs: [site.instagram?.url, site.maps.placeUrl].filter(Boolean),
+  sameAs: [site.instagram?.url, site.facebook?.url, site.maps.placeUrl].filter(Boolean),
 };
 
 export default function RootLayout({

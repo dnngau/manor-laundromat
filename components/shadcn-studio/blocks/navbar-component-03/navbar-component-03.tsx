@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type MouseEvent, useEffect, useState, useSyncExternalStore } from 'react'
-import { ClockIcon, GlobeIcon, InstagramIcon, MapPinIcon, PhoneIcon } from 'lucide-react'
+import { ClockIcon, FacebookIcon, GlobeIcon, InstagramIcon, MapPinIcon, PhoneIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -154,6 +154,18 @@ const Navbar = () => {
               rel='noopener noreferrer'
             >
               <InstagramIcon className='size-5' />
+            </a>
+          )}
+          {site.facebook && (
+            <a
+              href={site.facebook.url}
+              // The top bar has no room for a fourth icon on phones; the link is also on /contact.
+              className='text-[#f5fbff] hover:text-white max-sm:hidden'
+              aria-label={`${site.name} on Facebook`}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              <FacebookIcon className='size-5' />
             </a>
           )}
         </div>
