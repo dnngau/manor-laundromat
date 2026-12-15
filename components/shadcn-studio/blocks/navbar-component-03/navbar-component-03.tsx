@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
+import { stripLocale } from '@/lib/language'
 import { useLanguage } from '@/lib/language-context'
 import { navigationData } from '@/lib/navigation'
 import { hasServices } from '@/lib/services'
@@ -25,14 +26,15 @@ const hours = site.hours
 const navItems = navigationData.filter(item => item.href !== '/services' || hasServices)
 
 const Navbar = () => {
-  const pathname = usePathname()
+  // The path without its language prefix, so the checks below work in both languages.
+  const pathname = stripLocale(usePathname())
   const [currentHash, setCurrentHash] = useState('')
   const isMounted = useSyncExternalStore(
     () => () => {},
     () => true,
     () => false
   )
-  const { language, toggleLanguage } = useLanguage()
+  const { language, toggleLanguage, href: localized } = useLanguage()
   const t = translations[language]
 
   useEffect(() => {
@@ -55,7 +57,7 @@ const Navbar = () => {
     setCurrentHash('')
 
     if (pathname === '/') {
-      window.history.replaceState(null, '', '/')
+      window.history.replaceState(null, '', localized('/'))
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
     }
   }
@@ -73,7 +75,7 @@ const Navbar = () => {
 
     if (!targetHash) {
       setCurrentHash('')
-      window.history.replaceState(null, '', normalizedTargetPath)
+      window.history.replaceState(null, '', localized(normalizedTargetPath))
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
       return
     }
@@ -90,7 +92,7 @@ const Navbar = () => {
     const targetTop = target ? target.getBoundingClientRect().top + window.scrollY - headerOffset : 0
 
     setCurrentHash(anchorHash)
-    window.history.replaceState(null, '', `/${anchorHash}`)
+    window.history.replaceState(null, '', localized(`/${anchorHash}`))
     window.scrollTo({ top: Math.max(targetTop, 0), left: 0, behavior: 'auto' })
   }
 
@@ -174,7 +176,7 @@ const Navbar = () => {
       <Separator className='bg-white/20' />
 
       <div className='flex w-full items-center justify-between gap-8 px-4 py-7 sm:px-6'>
-        <Link href='/' onClick={handleLogoClick}>
+        <Link href={localized('/')} onClick={handleLogoClick}>
           <div className='flex items-center'>
             <Image
               src={site.logo.src}
@@ -200,7 +202,7 @@ const Navbar = () => {
             {navItems.map((item, index) => (
               <div key={index} className='text-muted-foreground flex items-center gap-6 font-medium max-md:hidden'>
                 <Link
-                  href={item.href}
+                  href={localized(item.href)}
                   onClick={event => handleNavClick(event, item.href)}
                   className={cn('hover:text-primary', {
                     'text-primary font-semibold': isActiveLink(item.href)
@@ -232,7 +234,7 @@ const Navbar = () => {
                         'bg-muted font-semibold': isActiveLink(item.href)
                       })}
                     >
-                      <Link href={item.href} onClick={event => handleNavClick(event, item.href)}>
+                      <Link href={localized(item.href)} onClick={event => handleNavClick(event, item.href)}>
                         {getNavTitle(item)}
                       </Link>
                     </DropdownMenuItem>

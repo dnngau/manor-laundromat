@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect } from "react";
+import { SCROLL_KEY } from "@/lib/language-context";
 
 const ScrollRestoration = () => {
   const pathname = usePathname();
@@ -15,6 +16,18 @@ const ScrollRestoration = () => {
   }, []);
 
   const handleLocationScroll = useCallback(() => {
+    // Arriving from the language switch: stay where the reader was.
+    try {
+      const saved = sessionStorage.getItem(SCROLL_KEY);
+      if (saved !== null) {
+        sessionStorage.removeItem(SCROLL_KEY);
+        window.scrollTo({ top: Number(saved) || 0, left: 0, behavior: "auto" });
+        return;
+      }
+    } catch {
+      // Storage unavailable: fall through to the normal behavior.
+    }
+
     const hash = decodeURIComponent(window.location.hash.replace("#", ""));
 
     if (!hash) {

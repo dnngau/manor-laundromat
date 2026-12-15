@@ -27,7 +27,7 @@ const HeroSection = () => {
   const touchStartX = useRef<number | null>(null)
   const touchEndX = useRef<number | null>(null)
   const autoAdvanceTimer = useRef<number | null>(null)
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language]
 
   const restartAutoAdvance = useCallback(() => {
@@ -146,7 +146,7 @@ const HeroSection = () => {
                 size='lg'
                 asChild
               >
-                <a href='/photos'>{t.hero.viewMorePhotos}</a>
+                <a href={href('/photos')}>{t.hero.viewMorePhotos}</a>
               </Button>
               <RatingBadge
                 label={t.testimonials.ratingOn}
@@ -209,7 +209,7 @@ const HeroSection = () => {
               size='lg'
               asChild
             >
-              <a href='/photos'>{t.hero.viewMorePhotos}</a>
+              <a href={href('/photos')}>{t.hero.viewMorePhotos}</a>
             </Button>
           </div>
         </div>

@@ -267,6 +267,41 @@ export const content: SiteContent = {
     },
   },
   es: {
+    seo: {
+      title: 'Manor Laundromat | Lavandería en Lancaster, PA',
+      description:
+        'Lavandería de autoservicio en Lancaster, PA. Abierto a diario de 6AM a 10PM. Lavadoras Dexter de gran capacidad (30–80 lb), secadoras, Wi-Fi gratis, pago con tarjeta y efectivo. 876 Manor Street.',
+      twitterDescription:
+        'Lavandería de autoservicio en Lancaster, PA. Abierto a diario de 6AM a 10PM. Lavadoras Dexter de gran capacidad (30–80 lb), secadoras, Wi-Fi gratis.',
+      homeHeading: 'Manor Laundromat — Lavandería de Autoservicio en Lancaster, PA',
+      pages: {
+        contact: {
+          title: 'Contacto',
+          description:
+            'Contacte a Manor Laundromat en Lancaster, PA. Llame al (717) 925-7480 o visítenos en 876 Manor Street, Lancaster, PA 17603.',
+        },
+        faq: {
+          title: 'Preguntas Frecuentes',
+          description:
+            'Preguntas frecuentes sobre Manor Laundromat en Lancaster, PA: tamaños de máquinas, precios, formas de pago y horario.',
+        },
+        hoursLocation: {
+          title: 'Horario y Ubicación',
+          description:
+            'Manor Laundromat abre a diario de 6AM a 10PM en 876 Manor Street, Lancaster, PA 17603. Obtenga indicaciones y encuéntrenos en Google Maps.',
+        },
+        photos: {
+          title: 'Fotos',
+          description:
+            'Vea Manor Laundromat por dentro en Lancaster, PA: nuestro espacio renovado, lavadoras Dexter e instalaciones limpias.',
+        },
+        services: {
+          title: 'Servicios de Lavandería',
+          description:
+            'Servicios de lavandería en Manor Laundromat en Lancaster, PA: lavadoras y secadoras de autoservicio, lavado de edredones y artículos voluminosos, y precios claros. Abierto a diario de 6AM a 10PM.',
+        },
+      },
+    },
     home: {
       intro:
         'Manor Laundromat es una lavandería de autoservicio completamente renovada en 876 Manor Street en Lancaster, PA, abierta todos los días de 6 AM a 10 PM. Nuestras lavadoras Dexter nuevas de 30 a 80 lb sirven para todo, desde la ropa diaria hasta edredones, y puede pagar con tarjeta, efectivo o teléfono. Disfrute de Wi-Fi gratis, estacionamiento gratis y un lugar limpio y cómodo para esperar.',

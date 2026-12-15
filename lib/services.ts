@@ -1,5 +1,5 @@
 import { siteContent } from '@/sites'
-import type { Language } from './language-context'
+import type { Language } from './language'
 
 // A location's service pages (sites/<id>/content.ts). Locations without any
 // get no services section, no nav link, and no /services routes.

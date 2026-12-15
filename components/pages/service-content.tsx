@@ -12,7 +12,7 @@ import { translations } from '@/lib/translations'
 import { site } from '@/sites'
 
 export default function ServiceContent({ slug }: { slug: string }) {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language]
   const page = getServices(language)?.pages.find(candidate => candidate.slug === slug)
 
@@ -28,13 +28,13 @@ export default function ServiceContent({ slug }: { slug: string }) {
           <nav aria-label='Breadcrumb' className='text-muted-foreground text-sm'>
             <ol className='flex flex-wrap items-center gap-x-2 gap-y-1'>
               <li>
-                <Link href='/' className='hover:text-primary'>
+                <Link href={href('/')} className='hover:text-primary'>
                   {t.services.breadcrumbHome}
                 </Link>
               </li>
               <li aria-hidden='true'>/</li>
               <li>
-                <Link href='/services' className='hover:text-primary'>
+                <Link href={href('/services')} className='hover:text-primary'>
                   {t.services.breadcrumbServices}
                 </Link>
               </li>
@@ -79,7 +79,7 @@ export default function ServiceContent({ slug }: { slug: string }) {
                 ))}
               </ul>
               <p className='mt-5'>
-                <Link href='/services/laundromat-prices' className='text-primary font-semibold hover:underline'>
+                <Link href={href('/services/laundromat-prices')} className='text-primary font-semibold hover:underline'>
                   {t.services.seeAllPrices}
                 </Link>
               </p>
