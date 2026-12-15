@@ -10,7 +10,7 @@ import { translations } from '@/lib/translations'
 
 const photos = site.galleryPhotos
 
-export default function PhotosClient() {
+export default function PhotosContent() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const { language } = useLanguage()
   const t = translations[language]

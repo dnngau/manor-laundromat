@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { site } from '@/sites'
 
-export const alt = site.seo.ogImageAlt
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+// The social-share image (the logo on white). Each language's root layout has
+// its own opengraph-image.tsx route that calls this.
+export const ogImageSize = { width: 1200, height: 630 }
 
-export default async function Image() {
+export async function renderOgImage() {
   const logoBuffer = await readFile(path.join(process.cwd(), 'public', site.logo.src))
   const logoSrc = `data:image/png;base64,${logoBuffer.toString('base64')}`
 
@@ -24,9 +24,11 @@ export default async function Image() {
           padding: '80px',
         }}
       >
+        {/* Rendered to a PNG by next/og, which needs a plain <img>. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} alt="" style={{ maxWidth: '900px', objectFit: 'contain' }} />
       </div>
     ),
-    size,
+    ogImageSize,
   )
 }

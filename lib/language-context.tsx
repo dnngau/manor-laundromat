@@ -1,101 +1,66 @@
 'use client'
 
-import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { localePath, stripLocale, type Language } from './language'
 
-export type Language = 'en' | 'es'
+export type { Language }
 
 type LanguageContextType = {
   language: Language
+  // Switch to the other language's version of the current page.
   toggleLanguage: () => void
+  // Turn an internal link like "/faq" into the current language's URL.
+  href: (path: string) => string
 }
 
 const LanguageContext = createContext<LanguageContextType>({
   language: 'en',
   toggleLanguage: () => {},
+  href: path => path,
 })
 
-// The chosen language lives in localStorage. It is exposed to React through
-// useSyncExternalStore so the client can read it on first render instead of
-// setting state from an effect after mount. The server always renders 'en';
-// React swaps in the stored value right after hydration.
+// The language of a page is decided by its URL (/es/... is Spanish), so search
+// engines can index both. The visitor's last choice is remembered only to send
+// a returning Spanish reader from an English URL to the Spanish one.
 const STORAGE_KEY = 'ml-language'
-const listeners = new Set<() => void>()
-let fallback: Language = 'en' // used when localStorage is unavailable
+// Scroll position carried across the language switch; read by ScrollRestoration.
+export const SCROLL_KEY = 'ml-language-scroll'
 
-function readLanguage(): Language {
+function readStoredLanguage(): Language | null {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'es' ? 'es' : 'en'
+    const stored = localStorage.getItem(STORAGE_KEY)
+    return stored === 'es' || stored === 'en' ? stored : null
   } catch {
-    return fallback
+    return null
   }
 }
 
-function readServerLanguage(): Language {
-  return 'en'
-}
-
-function subscribe(callback: () => void) {
-  listeners.add(callback)
-  // Also react to changes made in another open tab.
-  window.addEventListener('storage', callback)
-  return () => {
-    listeners.delete(callback)
-    window.removeEventListener('storage', callback)
-  }
-}
-
-function writeLanguage(next: Language) {
-  fallback = next
-  try {
-    localStorage.setItem(STORAGE_KEY, next)
-  } catch {
-    // Private mode or blocked storage: the choice applies for this page only.
-  }
-  listeners.forEach(notify => notify())
-}
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const language = useSyncExternalStore(subscribe, readLanguage, readServerLanguage)
+export function LanguageProvider({ language, children }: { language: Language; children: ReactNode }) {
+  const pathname = usePathname()
 
   useEffect(() => {
-    document.documentElement.lang = language
-  }, [language])
+    if (language === 'en' && readStoredLanguage() === 'es') {
+      window.location.replace(localePath('es', window.location.pathname) + window.location.search + window.location.hash)
+    }
+    // Only on arrival; switching language afterwards updates the stored choice first.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const toggleLanguage = () => {
-    // Find the first heading that is clearly visible below the sticky header.
-    // We store its absolute position (viewport-relative top + scrollY) so the
-    // measurement is independent of any scroll that happens during re-render.
-    const stickyHeader = document.querySelector('header.sticky') as HTMLElement | null
-    const headerBottom = stickyHeader ? stickyHeader.getBoundingClientRect().bottom : 0
-
-    let anchor: { el: Element; absTop: number } | null = null
-    for (const el of document.querySelectorAll('h1, h2, h3, h4')) {
-      const rect = el.getBoundingClientRect()
-      if (rect.top > headerBottom && rect.top < window.innerHeight) {
-        anchor = { el, absTop: rect.top + window.scrollY }
-        break
-      }
+    const target: Language = language === 'en' ? 'es' : 'en'
+    try {
+      localStorage.setItem(STORAGE_KEY, target)
+      sessionStorage.setItem(SCROLL_KEY, String(window.scrollY))
+    } catch {
+      // Private mode or blocked storage: the switch still works, without the extras.
     }
-
-    writeLanguage(language === 'en' ? 'es' : 'en')
-
-    if (!anchor) return
-    const { el, absTop: prevAbsTop } = anchor
-
-    // rAF fires after the browser has reflowed the new layout, making
-    // getBoundingClientRect() accurate. We then scroll to compensate for any
-    // height change that occurred above our anchor element.
-    requestAnimationFrame(() => {
-      const newAbsTop = el.getBoundingClientRect().top + window.scrollY
-      const delta = newAbsTop - prevAbsTop
-      if (Math.abs(delta) > 0.5) {
-        window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' })
-      }
-    })
+    // The two languages have separate root layouts, so this is a full page load.
+    window.location.assign(localePath(target, stripLocale(pathname)) + window.location.search + window.location.hash)
   }
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage }}>
+    <LanguageContext.Provider value={{ language, toggleLanguage, href: path => localePath(language, path) }}>
       {children}
     </LanguageContext.Provider>
   )

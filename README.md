@@ -63,6 +63,12 @@ A location with `launched: false` is hidden from search engines, shows a "previe
 | `/contact` | Phone, address, map, and review link |
 | `/llms.txt` | Plain-text business summary for AI assistants |
 
+### Languages
+
+English pages live at the site root and Spanish pages under `/es` (for example `/faq` and `/es/faq`). Each language has its own root layout, `app/(en)/layout.tsx` and `app/(es)/es/layout.tsx`, so the server sends the right `<html lang>`. The route files in those two folders are thin: the page bodies are shared and live in `components/pages/`. Every page links to its translation with `hreflang`, and the sitemap lists both.
+
+When adding a page, add a route file in both folders and build internal links with `href()` from `useLanguage()` so they stay in the current language. Spanish titles and descriptions for search results go in `seo` under `es` in `sites/<id>/content.ts`.
+
 ## Scripts
 
 ```bash

@@ -56,7 +56,7 @@ function renderAnswer(answer: string) {
 }
 
 const FAQ = ({ tabs }: { tabs: Tabs }) => {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language]
 
   return (
@@ -102,7 +102,7 @@ const FAQ = ({ tabs }: { tabs: Tabs }) => {
         <div className='mt-12 text-center sm:mt-16 lg:mt-24'>
           <p className='text-muted-foreground'>
             {t.faq.notFound}{' '}
-            <Link href='/contact' className='text-foreground font-semibold hover:underline'>
+            <Link href={href('/contact')} className='text-foreground font-semibold hover:underline'>
               {t.faq.contactLink}
             </Link>
           </p>

@@ -11,7 +11,7 @@ const linkHrefs = ['/', '/hours-location', '/services', '/faq', '/contact'].filt
 )
 
 export default function Footer() {
-  const { language } = useLanguage()
+  const { language, href: localized } = useLanguage()
   const t = translations[language]
 
   return (
@@ -44,7 +44,7 @@ export default function Footer() {
             <ul className='flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60'>
               {linkHrefs.map(href => (
                 <li key={href}>
-                  <Link href={href} className='hover:text-white transition-colors'>
+                  <Link href={localized(href)} className='hover:text-white transition-colors'>
                     {t.footer.links[href]}
                   </Link>
                 </li>

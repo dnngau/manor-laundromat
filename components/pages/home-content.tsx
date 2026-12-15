@@ -13,7 +13,7 @@ import Testimonials from '@/components/shadcn-studio/blocks/testimonials-compone
 import { hasServices } from '@/lib/services'
 import { site } from '@/sites'
 
-export default function Home() {
+export default function HomeContent() {
   return (
     <div className='min-h-screen bg-background'>
       <Navbar />

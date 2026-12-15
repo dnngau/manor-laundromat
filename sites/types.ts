@@ -120,6 +120,16 @@ export type ServicePage = {
 // One language's worth of a location's own copy. Shared labels are in
 // lib/ui-strings.ts; the two are merged section by section.
 export type LocaleContent = {
+  // Spanish only: translated titles and descriptions for search results and
+  // the homepage heading. Anything left out falls back to config.seo (English).
+  seo?: {
+    title?: string
+    description?: string
+    twitterDescription?: string
+    homeHeading?: string
+    ogImageAlt?: string
+    pages?: Partial<Record<'contact' | 'faq' | 'hoursLocation' | 'photos' | 'services', { title: string; description: string }>>
+  }
   // Opening paragraph on the homepage: why choose this laundromat.
   home?: { intro: string }
   // Leave out to hide the services section, the nav link, and /services.

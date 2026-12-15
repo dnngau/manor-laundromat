@@ -10,7 +10,7 @@ import { translations } from '@/lib/translations'
 // Cards linking to each /services/<slug> page. `as` picks the heading level:
 // h2 on the homepage, h1 on /services. `exclude` drops the page being viewed.
 const ServicesSection = ({ as: Heading = 'h2', exclude }: { as?: 'h1' | 'h2'; exclude?: string }) => {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language]
   const services = getServices(language)
 
@@ -33,13 +33,13 @@ const ServicesSection = ({ as: Heading = 'h2', exclude }: { as?: 'h1' | 'h2'; ex
           <Card key={page.slug} className='hover:border-brand h-full border shadow-none transition-all duration-300 hover:shadow-md'>
             <CardContent className='flex h-full flex-col gap-3'>
               <CardHeading className='text-lg font-semibold'>
-                <Link href={`/services/${page.slug}`} className='hover:text-primary'>
+                <Link href={href(`/services/${page.slug}`)} className='hover:text-primary'>
                   {page.name}
                 </Link>
               </CardHeading>
               <p className='text-muted-foreground leading-relaxed'>{page.summary}</p>
               <Link
-                href={`/services/${page.slug}`}
+                href={href(`/services/${page.slug}`)}
                 aria-label={`${t.services.learnMore}: ${page.name}`}
                 className='text-primary mt-auto inline-flex items-center gap-1.5 font-semibold hover:underline'
               >

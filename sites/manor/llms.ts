@@ -8,7 +8,7 @@ Phone: (717) 925-7480
 Hours: Open daily, 6:00 AM – 10:00 PM, including holidays. Last wash recommended by 9:00 PM.
 Website: https://www.manor-laundromat.com
 Google rating: 4.9 stars (20 reviews, December 2026)
-Languages: The website and in-store instructions are available in English and Spanish (Español).
+Languages: The website and in-store instructions are available in English and Spanish (Español). Spanish website: https://www.manor-laundromat.com/es
 
 ## Services
 
