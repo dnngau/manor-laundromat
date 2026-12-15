@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type MouseEvent, useEffect, useState, useSyncExternalStore } from 'react'
-import { ClockIcon, GlobeIcon, InstagramIcon, MapPinIcon, MenuIcon, PhoneIcon } from 'lucide-react'
+import { ClockIcon, GlobeIcon, InstagramIcon, MapPinIcon, PhoneIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -207,9 +207,8 @@ const Navbar = () => {
           {isMounted && (
             <DropdownMenu>
               <DropdownMenuTrigger className='md:hidden' asChild>
-                <Button variant='outline' size='icon'>
-                  <MenuIcon />
-                  <span className='sr-only'>Menu</span>
+                <Button variant='outline' className='px-4 font-semibold'>
+                  {t.menuLabel}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className='w-56' align='end'>

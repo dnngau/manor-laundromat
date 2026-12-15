@@ -5,6 +5,7 @@ export const uiStrings = {
   en: {
     languageToggle: 'Español',
     hoursLabel: 'Open Daily',
+    menuLabel: 'Menu',
     comingSoon: 'Sizes and prices coming soon.',
     nav: {
       '/hours-location': 'Hours & Location',
@@ -102,6 +103,7 @@ export const uiStrings = {
   es: {
     languageToggle: 'English',
     hoursLabel: 'Abierto a Diario',
+    menuLabel: 'Menú',
     comingSoon: 'Tamaños y precios próximamente.',
     nav: {
       '/hours-location': 'Horario y Ubicación',
