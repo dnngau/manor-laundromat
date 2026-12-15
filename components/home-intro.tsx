@@ -12,24 +12,28 @@ const HomeIntro = () => {
   const intro = getHomeIntro(language)
 
   return (
-    <section className='mx-auto max-w-4xl px-4 pt-2 pb-10 text-center sm:px-6 sm:pt-8 sm:pb-14'>
-      <h1 className='text-2xl font-semibold sm:text-3xl lg:text-4xl'>{site.seo.homeHeading}</h1>
-      {intro && <p className='text-muted-foreground mt-4 text-lg leading-relaxed'>{intro}</p>}
-      <p className='mt-5 flex flex-col items-center justify-center gap-x-6 gap-y-2 font-semibold sm:flex-row'>
-        <a
-          href={site.maps.directionsUrl}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='hover:text-primary inline-flex items-center gap-1.5'
-        >
-          <MapPinIcon className='size-4 shrink-0' aria-hidden='true' />
-          {site.address.full}
-        </a>
-        <a href={`tel:${site.phone.tel}`} className='hover:text-primary inline-flex items-center gap-1.5'>
-          <PhoneIcon className='size-4 shrink-0' aria-hidden='true' />
-          {site.phone.display}
-        </a>
-      </p>
+    // White backing, as wide as the photo carousel above, so the bubble
+    // pattern never sits behind the text.
+    <section className='bg-background px-4 pt-2 pb-10 text-center sm:px-6 sm:pt-8 sm:pb-14 md:mx-auto md:max-w-5xl'>
+      <div className='mx-auto max-w-4xl'>
+        <h1 className='text-2xl font-semibold sm:text-3xl lg:text-4xl'>{site.seo.homeHeading}</h1>
+        {intro && <p className='text-muted-foreground mt-4 text-lg leading-relaxed'>{intro}</p>}
+        <p className='mt-5 flex flex-col items-center justify-center gap-x-6 gap-y-2 font-semibold sm:flex-row'>
+          <a
+            href={site.maps.directionsUrl}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='hover:text-primary inline-flex items-center gap-1.5'
+          >
+            <MapPinIcon className='size-4 shrink-0' aria-hidden='true' />
+            {site.address.full}
+          </a>
+          <a href={`tel:${site.phone.tel}`} className='hover:text-primary inline-flex items-center gap-1.5'>
+            <PhoneIcon className='size-4 shrink-0' aria-hidden='true' />
+            {site.phone.display}
+          </a>
+        </p>
+      </div>
     </section>
   )
 }

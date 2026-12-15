@@ -51,7 +51,10 @@ export default function Home() {
         )}
 
         <div className={hasServices ? 'bg-background bubble-bg' : 'bg-muted'}>
-          <Features />
+          {/* White backing keeps the bubble pattern in the side margins only. */}
+          <div className={hasServices ? 'bg-background mx-auto max-w-7xl' : undefined}>
+            <Features />
+          </div>
         </div>
 
         <div className={hasServices ? 'bg-muted' : 'bg-background'}>
