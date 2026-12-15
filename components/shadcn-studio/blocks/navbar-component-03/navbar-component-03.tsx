@@ -17,10 +17,12 @@ import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/language-context'
 import { navigationData } from '@/lib/navigation'
+import { hasServices } from '@/lib/services'
 import { translations } from '@/lib/translations'
 import { site } from '@/sites'
 
 const hours = site.hours
+const navItems = navigationData.filter(item => item.href !== '/services' || hasServices)
 
 const Navbar = () => {
   const pathname = usePathname()
@@ -46,7 +48,7 @@ const Navbar = () => {
       return pathname === '/' && currentHash === href.replace('/', '')
     }
 
-    return pathname === href
+    return pathname === href || pathname.startsWith(`${href}/`)
   }
 
   const handleLogoClick = () => {
@@ -135,8 +137,13 @@ const Navbar = () => {
           >
             <MapPinIcon className='size-5' />
           </a>
-          <a href={`tel:${site.phone.tel}`} className='text-[#f5fbff] hover:text-white' aria-label={`Call ${site.name}`}>
+          <a
+            href={`tel:${site.phone.tel}`}
+            className='flex items-center gap-1.5 text-sm font-semibold text-[#f5fbff] hover:text-white'
+            aria-label={`Call ${site.name} at ${site.phone.display}`}
+          >
             <PhoneIcon className='size-5' />
+            <span className='hidden lg:inline'>{site.phone.display}</span>
           </a>
           {site.instagram && (
             <a
@@ -178,7 +185,7 @@ const Navbar = () => {
 
         <div className='flex items-center gap-6'>
           <div className='text-muted-foreground flex items-center gap-5 font-medium max-md:hidden'>
-            {navigationData.map((item, index) => (
+            {navItems.map((item, index) => (
               <div key={index} className='text-muted-foreground flex items-center gap-6 font-medium max-md:hidden'>
                 <Link
                   href={item.href}
@@ -190,7 +197,7 @@ const Navbar = () => {
                   {getNavTitle(item)}
                 </Link>
 
-                {index < navigationData.length - 1 && (
+                {index < navItems.length - 1 && (
                   <Separator orientation='vertical' className='!h-6 max-md:hidden' />
                 )}
               </div>
@@ -206,7 +213,7 @@ const Navbar = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className='w-56' align='end'>
-                {navigationData.map((item, index) => (
+                {navItems.map((item, index) => (
                   <DropdownMenuGroup key={index}>
                     <DropdownMenuItem
                       asChild

@@ -25,7 +25,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | Path | What it holds |
 |------|---------------|
 | `sites/<id>/config.ts` | Facts: name, domain, phone, address, hours, map links, reviews, photos, prices, brand colors, SEO text |
-| `sites/<id>/content.ts` | That location's copy in English and Spanish: features, washer plans, FAQ |
+| `sites/<id>/content.ts` | That location's copy in English and Spanish: homepage intro, service pages (`/services/<slug>`), features, washer plans, FAQ |
 | `sites/<id>/llms.ts` | Body of `/llms.txt` |
 | `public/sites/<id>/` | Logo, photos, favicon, and app icons |
 | `lib/ui-strings.ts` | Labels shared by every location (buttons, headings, navigation) |
@@ -56,6 +56,8 @@ A location with `launched: false` is hidden from search engines, shows a "previe
 |-------|-------------|
 | `/` | Home / landing page with hero carousel |
 | `/hours-location` | Business hours and location |
+| `/services` | List of service pages (only for locations with `services` in their content) |
+| `/services/<slug>` | One page per service: self-service laundry, comforter washing, prices |
 | `/photos` | Photo gallery |
 | `/faq` | Frequently asked questions |
 | `/contact` | Phone, address, map, and review link |
