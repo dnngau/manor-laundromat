@@ -1,0 +1,46 @@
+'use client'
+
+import Script from 'next/script'
+import { useEffect } from 'react'
+
+declare global {
+  interface Window {
+    dataLayer: unknown[]
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
+// Loads the Google tag and reports the three actions that matter for a
+// laundromat site: tapping the phone number, opening directions, and opening
+// the review form. Each is sent as a named event that Google Ads can turn
+// into a conversion.
+export default function GoogleTag({ tagId }: { tagId: string }) {
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.('a[href]')
+      const href = link?.getAttribute('href') ?? ''
+
+      let name: string | null = null
+      if (href.startsWith('tel:')) name = 'phone_call_click'
+      else if (/\/review(\b|$)/.test(href) && href.includes('g.page')) name = 'review_click'
+      else if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(href)) name = 'get_directions_click'
+
+      if (name) window.gtag?.('event', name, { link_url: href, page_path: window.location.pathname })
+    }
+
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+
+  return (
+    <>
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`} strategy='afterInteractive' />
+      <Script id='google-tag' strategy='afterInteractive'>
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${tagId}');`}
+      </Script>
+    </>
+  )
+}

@@ -46,6 +46,9 @@ export type SiteConfig = {
   }
   // Leave out to hide every Instagram link.
   instagram?: { handle: string; url: string }
+  // Google tag ID (AW-... or G-...). Leave out for no tracking. Loaded only on
+  // the live production site of a launched location.
+  googleTagId?: string
   // Leave out to hide every Facebook link.
   facebook?: { url: string }
   // Leave out to hide the reviews carousel, rating badge, and review links.
