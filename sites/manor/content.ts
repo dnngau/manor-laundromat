@@ -5,6 +5,120 @@ import type { SiteContent } from '../types'
 
 export const content: SiteContent = {
   en: {
+    home: {
+      intro:
+        'Manor Laundromat is a fully renovated, self-service laundromat at 876 Manor Street in Lancaster, PA, open every day from 6 AM to 10 PM. Brand-new Dexter washers from 30 to 80 lb handle everything from everyday loads to comforters, and you can pay by card, cash, or phone. Enjoy free Wi-Fi, free parking, and a clean, comfortable place to wait.',
+    },
+    // Prices written into sentences below repeat config.ts and the washer plans
+    // further down. Update them together when prices change.
+    services: {
+      heading: 'Laundry Services in Lancaster, PA',
+      subheading: 'Everything you need for laundry day, seven days a week.',
+      pages: [
+        {
+          slug: 'self-service-laundry',
+          name: 'Self-Service Laundry',
+          summary:
+            'Wash and dry on your own schedule with Dexter washers from 30 to 80 lb and 50 lb dryers, open daily 6 AM to 10 PM.',
+          title: 'Self-Service Laundry',
+          description:
+            'Wash and dry on your own schedule at Manor Laundromat in Lancaster, PA. Dexter washers from 30 to 80 lb, 50 lb dryers, free Wi-Fi. Open daily 6AM–10PM. Pay by card, cash, or app.',
+          heading: 'Self-Service Laundry in Lancaster, PA',
+          intro:
+            'Manor Laundromat is a fully renovated self-service laundromat at 876 Manor Street. Come in any day between 6:00 AM and 10:00 PM, pick the washer that fits your load, and get laundry day done in one trip. No appointment needed.',
+          sections: [
+            {
+              heading: 'How It Works',
+              bullets: [
+                'Get a laundry card for $1 at the kiosk inside, or download the LaundryCat app to pay from your phone.',
+                'Add money to your card at the kiosk with cash, credit, or debit. Load $20 and get $24.',
+                'Choose a washer from 30 lb to 80 lb, then finish in one of our 50 lb dryers.',
+              ],
+            },
+            {
+              heading: 'Washers and Dryers for Every Load',
+              paragraphs: [
+                'Our Dexter X-Series washers come in four sizes: 30 lb for everyday laundry and towels, 40 lb for large family loads, 60 lb for comforters and blankets, and 80 lb for bulky, oversized loads. Every dryer holds up to 50 lbs.',
+              ],
+            },
+            {
+              heading: 'A Comfortable Place to Wait',
+              paragraphs: [
+                'Free Wi-Fi, comfortable seating, air conditioning in summer and heat in winter, and free on-site parking. A vending machine inside carries detergent, fabric softener, and dryer sheets. The laundromat and parking lot are well lit, with security cameras throughout.',
+              ],
+            },
+            {
+              heading: 'Need Help?',
+              paragraphs: [
+                'There is no attendant on-site, but we are a phone call away. Call (717) 925-7480 during open hours for machine issues, refunds, or questions.',
+              ],
+            },
+          ],
+        },
+        {
+          slug: 'comforter-washing',
+          name: 'Comforter & Bulky Item Washing',
+          summary:
+            'Give comforters, blankets, and bulky bedding room to get clean in our 60 lb and 80 lb washers.',
+          title: 'Comforter & Blanket Washing',
+          description:
+            'Wash comforters, blankets, and bulky bedding in 60 lb and 80 lb Dexter washers at Manor Laundromat in Lancaster, PA. 50 lb dryers. Open daily 6AM–10PM.',
+          heading: 'Comforter, Blanket & Bulky Item Washing in Lancaster, PA',
+          intro:
+            'Comforters, blankets, and other bulky items need more room than a home washer has. Our 60 lb and 80 lb Dexter washers give bulky bedding the space to get clean, and our 50 lb dryers have room for a full comforter.',
+          show: 'largeWashers',
+          sections: [
+            {
+              heading: 'Which Washer Should I Use?',
+              paragraphs: [
+                'The 60 lb washer is our pick for comforters and blankets. For bulky, oversized loads, step up to the 80 lb washer.',
+              ],
+            },
+            {
+              heading: 'Tips for Washing a Comforter',
+              bullets: [
+                'Check the care label first for water temperature and drying instructions.',
+                'Choose a washer with enough room for the comforter to move freely.',
+                'Dry on the heat setting the care label recommends, and add time until it is dry all the way through.',
+              ],
+            },
+            {
+              heading: 'No Appointment Needed',
+              paragraphs: [
+                'Walk in any day from 6:00 AM to 10:00 PM. We recommend starting your last wash by 9:00 PM.',
+              ],
+            },
+          ],
+        },
+        {
+          slug: 'laundromat-prices',
+          name: 'Washer & Dryer Prices',
+          summary:
+            'Washers from $4.75 per cycle and dryers from $1.75 for 30 minutes, plus a $4 bonus every time you load $20.',
+          title: 'Laundromat Prices: Washers & Dryers',
+          description:
+            'Washer and dryer prices at Manor Laundromat in Lancaster, PA. Washers from $4.75 per cycle, dryers $1.75 for 30 minutes. Load $20 on your laundry card and get $24.',
+          heading: 'Laundromat Prices in Lancaster, PA',
+          intro:
+            'Clear prices, posted up front. Washers start at $4.75 per cycle and dryers at $1.75 for 30 minutes, with a $4 bonus every time you load $20.',
+          show: 'prices',
+          sections: [
+            {
+              heading: 'How Much Does a Load of Laundry Cost?',
+              paragraphs: [
+                'A load in our 30 lb washer is $4.75, and drying starts at $1.75 for 30 minutes, so a wash and dry starts at $6.50. Larger washers cost more per cycle but let you wash more at once.',
+              ],
+            },
+            {
+              heading: 'How to Pay',
+              paragraphs: [
+                'Laundry cards are $1 at the kiosk inside and can be reloaded with cash, credit, or debit. You can also pay from your phone with the LaundryCat app.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
     features: {
       badge: 'Why Manor Laundromat',
       heading: 'A Better Laundromat Experience in Lancaster, PA',
@@ -131,6 +245,7 @@ export const content: SiteContent = {
           name: 'Payment',
           value: 'payment',
           faqs: [
+            { id: 'load-cost', question: 'How much does it cost to do a load of laundry?', answer: 'Washers start at $4.75 per cycle for a 30 lb machine, and dryers are $1.75 for the first 30 minutes, so a wash and dry starts at $6.50. Larger washers (40, 60, and 80 lb) are $6.25 to $11.00 per cycle.' },
             { id: 'payment-methods', question: 'What payment methods do you accept?', answer: 'We accept cash, card (credit & debit), and smartphone payments via the LaundryCat app.' },
             { id: 'laundry-card-cost', question: 'How much is a laundry card?', answer: "Laundry cards are $1 each, available from the kiosk inside the laundromat. Once you have one, you can reload it with cash or card at any time." },
             { id: 'attendant', question: 'Is there someone available to help?', answer: "Yes, there are a few ways to reach us. Call (717) 925-7480 during open hours for machine issues, refunds, or general questions. For non-urgent questions, DM us on Instagram {{instagram}}. For anything we can't resolve over the phone, we'll come on-site as quickly as we can." },
@@ -152,6 +267,118 @@ export const content: SiteContent = {
     },
   },
   es: {
+    home: {
+      intro:
+        'Manor Laundromat es una lavandería de autoservicio completamente renovada en 876 Manor Street en Lancaster, PA, abierta todos los días de 6 AM a 10 PM. Nuestras lavadoras Dexter nuevas de 30 a 80 lb sirven para todo, desde la ropa diaria hasta edredones, y puede pagar con tarjeta, efectivo o teléfono. Disfrute de Wi-Fi gratis, estacionamiento gratis y un lugar limpio y cómodo para esperar.',
+    },
+    services: {
+      heading: 'Servicios de Lavandería en Lancaster, PA',
+      subheading: 'Todo lo que necesita para el día de lavandería, los siete días de la semana.',
+      pages: [
+        {
+          slug: 'self-service-laundry',
+          name: 'Lavandería de Autoservicio',
+          summary:
+            'Lave y seque a su propio ritmo con lavadoras Dexter de 30 a 80 lb y secadoras de 50 lb, abierto a diario de 6 AM a 10 PM.',
+          title: 'Lavandería de Autoservicio',
+          description:
+            'Lave y seque a su propio ritmo en Manor Laundromat en Lancaster, PA. Lavadoras Dexter de 30 a 80 lb, secadoras de 50 lb, Wi-Fi gratis. Abierto a diario de 6AM a 10PM.',
+          heading: 'Lavandería de Autoservicio en Lancaster, PA',
+          intro:
+            'Manor Laundromat es una lavandería de autoservicio completamente renovada en 876 Manor Street. Venga cualquier día entre las 6:00 AM y las 10:00 PM, elija la lavadora adecuada para su carga y termine su lavandería en un solo viaje. No necesita cita.',
+          sections: [
+            {
+              heading: 'Cómo Funciona',
+              bullets: [
+                'Obtenga una tarjeta de lavandería por $1 en el quiosco adentro, o descargue la aplicación LaundryCat para pagar desde su teléfono.',
+                'Agregue dinero a su tarjeta en el quiosco con efectivo, crédito o débito. Cargue $20 y reciba $24.',
+                'Elija una lavadora de 30 lb a 80 lb y termine en una de nuestras secadoras de 50 lb.',
+              ],
+            },
+            {
+              heading: 'Lavadoras y Secadoras para Cada Carga',
+              paragraphs: [
+                'Nuestras lavadoras Dexter X-Series vienen en cuatro tamaños: 30 lb para ropa diaria y toallas, 40 lb para cargas grandes de familia, 60 lb para edredones y mantas, y 80 lb para cargas voluminosas y extra grandes. Todas las secadoras tienen capacidad de hasta 50 lbs.',
+              ],
+            },
+            {
+              heading: 'Un Lugar Cómodo para Esperar',
+              paragraphs: [
+                'Wi-Fi gratis, asientos cómodos, aire acondicionado en verano y calefacción en invierno, y estacionamiento gratis en el local. Una máquina expendedora adentro ofrece detergente, suavizante y hojas para secadora. La lavandería y el estacionamiento están bien iluminados y cuentan con cámaras de seguridad.',
+              ],
+            },
+            {
+              heading: '¿Necesita Ayuda?',
+              paragraphs: [
+                'No hay empleados en el local, pero estamos a una llamada de distancia. Llame al (717) 925-7480 durante el horario de operación para problemas con máquinas, reembolsos o preguntas.',
+              ],
+            },
+          ],
+        },
+        {
+          slug: 'comforter-washing',
+          name: 'Lavado de Edredones y Artículos Voluminosos',
+          summary:
+            'Dé a sus edredones, mantas y ropa de cama voluminosa el espacio para quedar limpios en nuestras lavadoras de 60 lb y 80 lb.',
+          title: 'Lavado de Edredones y Mantas',
+          description:
+            'Lave edredones, mantas y ropa de cama voluminosa en lavadoras Dexter de 60 lb y 80 lb en Manor Laundromat en Lancaster, PA. Secadoras de 50 lb. Abierto a diario de 6AM a 10PM.',
+          heading: 'Lavado de Edredones, Mantas y Artículos Voluminosos en Lancaster, PA',
+          intro:
+            'Los edredones, las mantas y otros artículos voluminosos necesitan más espacio del que tiene una lavadora de casa. Nuestras lavadoras Dexter de 60 lb y 80 lb dan a la ropa de cama voluminosa el espacio para quedar limpia, y nuestras secadoras de 50 lb tienen lugar para un edredón completo.',
+          show: 'largeWashers',
+          sections: [
+            {
+              heading: '¿Qué Lavadora Debo Usar?',
+              paragraphs: [
+                'La lavadora de 60 lb es nuestra recomendación para edredones y mantas. Para cargas voluminosas y extra grandes, use la lavadora de 80 lb.',
+              ],
+            },
+            {
+              heading: 'Consejos para Lavar un Edredón',
+              bullets: [
+                'Revise primero la etiqueta de cuidado para ver la temperatura del agua y las instrucciones de secado.',
+                'Elija una lavadora con suficiente espacio para que el edredón se mueva libremente.',
+                'Seque con la temperatura que recomienda la etiqueta y agregue tiempo hasta que esté completamente seco.',
+              ],
+            },
+            {
+              heading: 'No Necesita Cita',
+              paragraphs: [
+                'Venga cualquier día de 6:00 AM a 10:00 PM. Recomendamos comenzar su última lavada antes de las 9:00 PM.',
+              ],
+            },
+          ],
+        },
+        {
+          slug: 'laundromat-prices',
+          name: 'Precios de Lavadoras y Secadoras',
+          summary:
+            'Lavadoras desde $4.75 por ciclo y secadoras desde $1.75 por 30 minutos, más un bono de $4 cada vez que carga $20.',
+          title: 'Precios de Lavandería: Lavadoras y Secadoras',
+          description:
+            'Precios de lavadoras y secadoras en Manor Laundromat en Lancaster, PA. Lavadoras desde $4.75 por ciclo, secadoras $1.75 por 30 minutos. Cargue $20 y reciba $24.',
+          heading: 'Precios de Lavandería en Lancaster, PA',
+          intro:
+            'Precios claros y a la vista. Las lavadoras empiezan en $4.75 por ciclo y las secadoras en $1.75 por 30 minutos, con un bono de $4 cada vez que carga $20.',
+          show: 'prices',
+          sections: [
+            {
+              heading: '¿Cuánto Cuesta Lavar una Carga de Ropa?',
+              paragraphs: [
+                'Una carga en nuestra lavadora de 30 lb cuesta $4.75, y el secado empieza en $1.75 por 30 minutos, así que lavar y secar empieza en $6.50. Las lavadoras más grandes cuestan más por ciclo, pero le permiten lavar más ropa a la vez.',
+              ],
+            },
+            {
+              heading: 'Cómo Pagar',
+              paragraphs: [
+                'Las tarjetas de lavandería cuestan $1 en el quiosco adentro y se pueden recargar con efectivo, crédito o débito. También puede pagar desde su teléfono con la aplicación LaundryCat.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
     features: {
       badge: 'Por Qué Manor Laundromat',
       heading: 'Una Mejor Experiencia de Lavandería en Lancaster, PA',
@@ -279,6 +506,7 @@ export const content: SiteContent = {
           name: 'Pago',
           value: 'payment',
           faqs: [
+            { id: 'load-cost', question: '¿Cuánto cuesta lavar una carga de ropa?', answer: 'Las lavadoras empiezan en $4.75 por ciclo en una máquina de 30 lb, y las secadoras cuestan $1.75 por los primeros 30 minutos, así que lavar y secar empieza en $6.50. Las lavadoras más grandes (40, 60 y 80 lb) cuestan de $6.25 a $11.00 por ciclo.' },
             { id: 'payment-methods', question: '¿Qué métodos de pago aceptan?', answer: 'Aceptamos efectivo, tarjeta (crédito y débito), y pagos por teléfono a través de la aplicación LaundryCat.' },
             { id: 'laundry-card-cost', question: '¿Cuánto cuesta una tarjeta de lavandería?', answer: 'Las tarjetas de lavandería cuestan $1 cada una, disponibles en el kiosco dentro de la lavandería. Una vez que tenga una, puede recargarla con efectivo o tarjeta en cualquier momento.' },
             { id: 'attendant', question: '¿Hay alguien disponible para ayudar?', answer: 'Sí, hay varias formas de contactarnos. Llámenos al (717) 925-7480 durante el horario de operación para problemas con máquinas, reembolsos o preguntas generales. Para preguntas no urgentes, escríbanos por Instagram {{instagram}}. Para cualquier cosa que no podamos resolver por teléfono, iremos al local lo más rápido posible.' },

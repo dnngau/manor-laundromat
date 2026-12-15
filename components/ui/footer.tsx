@@ -3,9 +3,12 @@
 import Link from 'next/link'
 import { useLanguage } from '@/lib/language-context'
 import { translations } from '@/lib/translations'
+import { hasServices } from '@/lib/services'
 import { site, sisterSites } from '@/sites'
 
-const linkHrefs = ['/', '/hours-location', '/faq', '/contact']
+const linkHrefs = ['/', '/hours-location', '/services', '/faq', '/contact'].filter(
+  href => href !== '/services' || hasServices
+)
 
 export default function Footer() {
   const { language } = useLanguage()

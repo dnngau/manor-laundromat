@@ -37,7 +37,9 @@ export type SiteConfig = {
   maps: {
     // Link used by every "Get Directions" button.
     directionsUrl: string
-    // Google Maps iframe source.
+    // Google Maps iframe source. Prefer the listing's own embed (Google Maps >
+    // Share > Embed a map), which shows the name, rating, and reviews link;
+    // an address search only drops a bare pin.
     embedUrl: string
     // Permanent link to the Google Business Profile.
     placeUrl?: string
@@ -64,12 +66,15 @@ export type SiteConfig = {
     titleTemplate: string
     description: string
     twitterDescription: string
-    // Visually hidden <h1> on the homepage.
+    // The homepage <h1>, shown under the photo carousel.
     homeHeading: string
     ogImageAlt: string
     priceRange?: string
     amenities: string[]
-    pages: Record<'contact' | 'faq' | 'hoursLocation' | 'photos', { title: string; description: string }>
+    pages: Record<'contact' | 'faq' | 'hoursLocation' | 'photos', { title: string; description: string }> & {
+      // Needed only when content.services is set.
+      services?: { title: string; description: string }
+    }
   }
   // Old asset URLs that should keep working after a move.
   legacyRedirects: { source: string; destination: string }[]
@@ -90,9 +95,33 @@ export type WasherPlan = {
   }
 }
 
+// One page under /services/<slug>, in one language.
+export type ServicePage = {
+  // URL segment. Must be the same in every language.
+  slug: string
+  // Short name for cards, links, and breadcrumbs.
+  name: string
+  // One or two sentences for the card on the homepage and /services.
+  summary: string
+  // <title> and meta description. Search engines read the English ones.
+  title: string
+  description: string
+  // The page's <h1> and opening paragraph.
+  heading: string
+  intro: string
+  // Live data shown under the intro, read from this file and config.ts so
+  // prices are not retyped: the full price tables, or the large washers only.
+  show?: 'prices' | 'largeWashers'
+  sections: { heading: string; paragraphs?: string[]; bullets?: string[] }[]
+}
+
 // One language's worth of a location's own copy. Shared labels are in
 // lib/ui-strings.ts; the two are merged section by section.
 export type LocaleContent = {
+  // Opening paragraph on the homepage: why choose this laundromat.
+  home?: { intro: string }
+  // Leave out to hide the services section, the nav link, and /services.
+  services?: { heading: string; subheading: string; pages: ServicePage[] }
   features: {
     badge: string
     heading: string

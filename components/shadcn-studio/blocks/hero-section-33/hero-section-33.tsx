@@ -116,7 +116,6 @@ const HeroSection = () => {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      <h1 className='sr-only'>{site.seo.homeHeading}</h1>
       <div className='md:max-w-5xl md:mx-auto'>
         {/* Image container — full width on mobile, contained on desktop */}
         <div className='relative w-full h-[min(75vw,calc(100svh-220px))] overflow-hidden'>

@@ -7,7 +7,7 @@ Manor Laundromat is a self-service laundromat located at 876 Manor Street, Lanca
 Phone: (717) 925-7480
 Hours: Open daily, 6:00 AM – 10:00 PM, including holidays. Last wash recommended by 9:00 PM.
 Website: https://www.manor-laundromat.com
-Google rating: 4.9 stars (17 reviews, November 2026)
+Google rating: 4.9 stars (20 reviews, December 2026)
 Languages: The website and in-store instructions are available in English and Spanish (Español).
 
 ## Services
@@ -48,6 +48,9 @@ All dryers hold up to 50 lbs.
 
 - Hours & location: https://www.manor-laundromat.com/hours-location
 - Machines & pricing: https://www.manor-laundromat.com/#machines-pricing-heading
+- Self-service laundry: https://www.manor-laundromat.com/services/self-service-laundry
+- Comforter and bulky item washing: https://www.manor-laundromat.com/services/comforter-washing
+- Washer and dryer prices: https://www.manor-laundromat.com/services/laundromat-prices
 - FAQ: https://www.manor-laundromat.com/faq
 - Photos: https://www.manor-laundromat.com/photos
 - Instagram: https://www.instagram.com/manor_laundromat/

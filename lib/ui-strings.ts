@@ -5,11 +5,13 @@ export const uiStrings = {
   en: {
     languageToggle: 'Español',
     hoursLabel: 'Open Daily',
+    menuLabel: 'Menu',
     comingSoon: 'Sizes and prices coming soon.',
     nav: {
       '/hours-location': 'Hours & Location',
       '/photos': 'Photos',
       '/#machines-pricing-heading': 'Machines & Pricing',
+      '/services': 'Services',
       '/faq': 'FAQ',
       '/contact': 'Contact',
     },
@@ -35,6 +37,17 @@ export const uiStrings = {
       badge: 'Reload Bonus',
       youPay: 'You pay',
       youGet: 'You get',
+    },
+    services: {
+      breadcrumbHome: 'Home',
+      breadcrumbServices: 'Services',
+      learnMore: 'Learn more',
+      largeWashersHeading: 'Washers for Comforters and Bulky Items',
+      unitsInStore: 'in store',
+      seeAllPrices: 'See all washer and dryer prices',
+      ctaHeading: 'Ready to do laundry?',
+      call: 'Call',
+      moreServices: 'More Services',
     },
     faq: {
       heading: 'Frequently Asked Questions',
@@ -81,6 +94,7 @@ export const uiStrings = {
       links: {
         '/': 'Home',
         '/hours-location': 'Hours & Location',
+        '/services': 'Services',
         '/faq': 'FAQ',
         '/contact': 'Contact',
       } as Record<string, string>,
@@ -89,11 +103,13 @@ export const uiStrings = {
   es: {
     languageToggle: 'English',
     hoursLabel: 'Abierto a Diario',
+    menuLabel: 'Menú',
     comingSoon: 'Tamaños y precios próximamente.',
     nav: {
       '/hours-location': 'Horario y Ubicación',
       '/photos': 'Fotos',
       '/#machines-pricing-heading': 'Lavadoras y Precios',
+      '/services': 'Servicios',
       '/faq': 'Preguntas Frecuentes',
       '/contact': 'Contacto',
     },
@@ -119,6 +135,17 @@ export const uiStrings = {
       badge: 'Bono de Recarga',
       youPay: 'Usted paga',
       youGet: 'Usted recibe',
+    },
+    services: {
+      breadcrumbHome: 'Inicio',
+      breadcrumbServices: 'Servicios',
+      learnMore: 'Más información',
+      largeWashersHeading: 'Lavadoras para Edredones y Artículos Voluminosos',
+      unitsInStore: 'en tienda',
+      seeAllPrices: 'Ver todos los precios de lavadoras y secadoras',
+      ctaHeading: '¿Listo para lavar?',
+      call: 'Llamar',
+      moreServices: 'Más Servicios',
     },
     faq: {
       heading: 'Preguntas Frecuentes',
@@ -165,6 +192,7 @@ export const uiStrings = {
       links: {
         '/': 'Inicio',
         '/hours-location': 'Horario y Ubicación',
+        '/services': 'Servicios',
         '/faq': 'Preguntas Frecuentes',
         '/contact': 'Contacto',
       } as Record<string, string>,

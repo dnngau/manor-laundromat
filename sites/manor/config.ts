@@ -28,14 +28,15 @@ export const config: SiteConfig = {
   maps: {
     directionsUrl: 'https://maps.app.goo.gl/y92K6Nwp8c91Cg1k8',
     embedUrl:
-      'https://www.google.com/maps?q=876+Manor+Street+Lancaster+PA+17603&z=15&output=embed&gestureHandling=greedy',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3050!2d-76.3215306!3d40.0301253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c6253d6c6d3dff%3A0xe98c4476e7c3780b!2sManor%20Laundromat!5e0!3m2!1sen!2sus!4v1765800000000!5m2!1sen!2sus',
     placeUrl: 'https://www.google.com/maps?cid=16828901185061877771',
   },
   instagram: { handle: 'manor_laundromat', url: 'https://www.instagram.com/manor_laundromat/' },
   // Quotes are excerpts copied verbatim from public Google reviews (all 5 stars, checked 2026-11-08).
   reviews: {
     rating: 4.9,
-    count: 17,
+    // Rating and count checked on the Google listing 2026-12-15.
+    count: 20,
     reviewUrl: 'https://g.page/r/CQt4w-d2RIzpEBM/review',
     reviews: [
       {
@@ -147,6 +148,11 @@ export const config: SiteConfig = {
         title: 'Photos',
         description:
           'See inside Manor Laundromat in Lancaster, PA — our renovated space, Dexter washers, and clean facilities.',
+      },
+      services: {
+        title: 'Laundry Services',
+        description:
+          'Laundry services at Manor Laundromat in Lancaster, PA: self-service washers and dryers, comforter and bulky item washing, and clear prices. Open daily 6AM–10PM.',
       },
     },
   },
