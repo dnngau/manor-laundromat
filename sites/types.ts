@@ -49,6 +49,9 @@ export type SiteConfig = {
   // Google tag ID (AW-... or G-...). Leave out for no tracking. Loaded only on
   // the live production site of a launched location.
   googleTagId?: string
+  // Google Ads conversion actions fired by clicks on the site, as the
+  // "send_to" value from each action's event snippet (AW-.../label).
+  googleConversions?: { phoneTap?: string; directionsClick?: string }
   // Leave out to hide every Facebook link.
   facebook?: { url: string }
   // Leave out to hide the reviews carousel, rating badge, and review links.

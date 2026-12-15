@@ -35,6 +35,11 @@ export const config: SiteConfig = {
   facebook: { url: 'https://www.facebook.com/profile.php?id=61566273212317' },
   // The Google Ads account's tag (Google Ads > Tools > Data manager > Google tag).
   googleTagId: 'AW-18080659534',
+  // Google Ads > Goals > Conversions: "Website phone tap" and "Website directions click".
+  googleConversions: {
+    phoneTap: 'AW-18080659534/iNgHCM3dnc0dEM7ww61D',
+    directionsClick: 'AW-18080659534/o5lWCNDdnc0dEM7ww61D',
+  },
   // Quotes are excerpts copied verbatim from public Google reviews (all 5 stars, checked 2026-11-08).
   reviews: {
     rating: 4.9,

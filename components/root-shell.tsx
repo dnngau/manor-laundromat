@@ -68,7 +68,7 @@ export default function RootShell({ language, children }: { language: Language; 
           {children}
           <Footer />
         </LanguageProvider>
-        {googleTagId && <GoogleTag tagId={googleTagId} />}
+        {googleTagId && <GoogleTag tagId={googleTagId} conversions={site.googleConversions} />}
       </body>
     </html>
   )
